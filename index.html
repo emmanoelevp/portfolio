@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emmanoel Pereira — Consultor ERP Protheus | EVPEREIRA Intelligence</title>
+<meta name="description" content="Consultor ERP Protheus (TOTVS) com 36 anos de experiência em Fiscal, Contábil, Estoque/Custos, Financeiro e Business Intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFEEE7;
+    --paper-2:#E7E5DA;
+    --ink:#12213A;
+    --ink-2:#1E3A5F;
+    --ink-soft:#3C4C63;
+    --brass:#B3822F;
+    --brass-deep:#8C6321;
+    --sage:#4C6650;
+    --line:#C7C2AF;
+    --line-dark:#2C3F5C;
+    --white:#FAF9F5;
+    --shadow: 0 10px 30px -12px rgba(18,33,58,.25);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Zilla Slab', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  section{position:relative;}
+  ::selection{background:var(--brass);color:var(--white);}
+  :focus-visible{outline:2px solid var(--brass-deep);outline-offset:3px;}
+
+  /* ---------- topbar (ERP-style) ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);
+    color:var(--paper);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .topbar-inner{
+    max-width:1120px;margin:0 auto;padding:0 32px;
+    display:flex;align-items:center;justify-content:space-between;
+    height:56px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand svg{width:26px;height:26px;flex-shrink:0;}
+  .brand-text{font-family:'IBM Plex Mono', monospace;font-size:13px;letter-spacing:.06em;line-height:1.2;}
+  .brand-text b{color:var(--white);font-weight:600;display:block;}
+  .brand-text span{color:#9FB0C7;font-size:10.5px;}
+  .status{
+    display:flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono', monospace;font-size:11px;
+    color:#9FB0C7;letter-spacing:.05em;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:#6FA07A;box-shadow:0 0 0 3px rgba(111,160,122,.25);}
+  .nav-links{display:flex;gap:2px;font-family:'IBM Plex Mono', monospace;font-size:11.5px;letter-spacing:.04em;}
+  .nav-links a{
+    padding:8px 12px;color:#B9C4D6;text-decoration:none;border-radius:1px;
+    transition:color .15s ease, background .15s ease;
+  }
+  .nav-links a:hover{color:var(--white);background:rgba(255,255,255,.06);}
+  .nav-mobile-toggle{display:none;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:96px 0 72px;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--brass-deep);margin-bottom:18px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--brass-deep);}
+  .hero h1{
+    font-size:clamp(2.3rem, 4.4vw, 3.6rem);
+    line-height:1.08;letter-spacing:-.01em;margin-bottom:22px;
+  }
+  .hero h1 em{font-style:normal;color:var(--ink-2);}
+  .hero p.lede{
+    font-size:1.15rem;color:var(--ink-soft);max-width:52ch;margin-bottom:34px;
+  }
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:46px;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;font-size:13px;letter-spacing:.02em;
+    padding:14px 24px;border-radius:1px;text-decoration:none;
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid transparent;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--brass);color:var(--white);box-shadow:var(--shadow);}
+  .btn-primary:hover{background:var(--brass-deep);}
+  .btn-outline{border-color:var(--ink);color:var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:var(--paper);}
+
+  .ledger-strip{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .ledger-item{padding:18px 20px 18px 0;border-right:1px solid var(--line);}
+  .ledger-item:last-child{border-right:none;}
+  .ledger-num{font-family:'IBM Plex Mono', monospace;font-size:2rem;font-weight:600;color:var(--ink-2);line-height:1;}
+  .ledger-label{font-size:11.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;margin-top:8px;}
+
+  /* stamp / seal */
+  .seal-card{
+    background:var(--white);border:1px solid var(--line);
+    padding:28px 26px;box-shadow:var(--shadow);position:relative;
+  }
+  .seal-badge{
+    position:absolute;top:-18px;right:20px;
+    width:92px;height:92px;border-radius:50%;
+    background:var(--ink);color:var(--paper);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transform:rotate(-8deg);
+    font-family:'IBM Plex Mono', monospace;
+    border:2px solid var(--brass);
+    box-shadow:0 8px 18px -6px rgba(18,33,58,.4);
+  }
+  .seal-badge b{font-size:22px;line-height:1;font-family:'Zilla Slab',serif;}
+  .seal-badge span{font-size:8px;letter-spacing:.06em;margin-top:3px;text-align:center;}
+  .term-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px;}
+  .term-row:last-child{border-bottom:none;}
+  .term-label{color:var(--ink-soft);}
+  .term-value{font-family:'IBM Plex Mono', monospace;font-weight:600;color:var(--ink);text-align:right;}
+
+  /* ---------- section heads ---------- */
+  .sec-head{margin-bottom:44px;max-width:64ch;}
+  .sec-head .eyebrow{margin-bottom:12px;}
+  .sec-head h2{font-size:clamp(1.7rem,2.6vw,2.3rem);}
+  .sec-head p{color:var(--ink-soft);margin-top:14px;font-size:1.02rem;}
+  .band{padding:88px 0;}
+  .band + .band{border-top:1px solid var(--line);}
+  .band-alt{background:var(--paper-2);}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:56px;align-items:start;}
+  .about-grid p{color:var(--ink-soft);margin-bottom:16px;font-size:1.02rem;}
+  .about-grid p b{color:var(--ink);font-weight:600;}
+  .record-card{background:var(--ink);color:var(--paper);padding:26px;border-radius:2px;}
+  .record-title{font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:.08em;color:#8FA1BC;text-transform:uppercase;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line-dark);}
+  .record-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:13.5px;}
+  .record-row span:first-child{color:#8FA1BC;}
+  .record-row span:last-child{font-family:'IBM Plex Mono', monospace;text-align:right;color:var(--white);}
+
+  /* ---------- modules ---------- */
+  .module-list{border-top:1px solid var(--line);}
+  .module-row{
+    display:grid;grid-template-columns:100px 1fr 1.6fr;gap:24px;
+    padding:22px 0;border-bottom:1px solid var(--line);align-items:center;
+  }
+  .module-code{
+    font-family:'IBM Plex Mono', monospace;font-size:12.5px;font-weight:600;
+    color:var(--brass-deep);background:rgba(179,130,47,.1);
+    padding:6px 10px;border-radius:1px;display:inline-block;width:fit-content;
+  }
+  .module-name{font-family:'Zilla Slab',serif;font-size:1.15rem;font-weight:600;}
+  .module-desc{color:var(--ink-soft);font-size:14.5px;}
+
+  /* ---------- skills ---------- */
+  .skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .skill-card{background:var(--white);border:1px solid var(--line);padding:26px;}
+  .skill-card h3{font-size:1.05rem;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+  .skill-card ul{list-style:none;margin:0;padding:0;}
+  .skill-card li{
+    font-size:14px;color:var(--ink-soft);padding:7px 0;
+    display:flex;gap:10px;align-items:baseline;
+  }
+  .skill-card li::before{content:"";width:5px;height:5px;background:var(--sage);flex-shrink:0;margin-top:6px;border-radius:1px;}
+
+  /* ---------- timeline ---------- */
+  .timeline{border-left:1px solid var(--line);padding-left:32px;margin-left:6px;}
+  .tl-item{position:relative;padding-bottom:44px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";position:absolute;left:-37px;top:4px;
+    width:11px;height:11px;border-radius:50%;background:var(--paper);
+    border:2px solid var(--brass);
+  }
+  .tl-period{font-family:'IBM Plex Mono', monospace;font-size:12px;color:var(--ink-2);letter-spacing:.03em;margin-bottom:6px;}
+  .tl-item h3{font-size:1.2rem;margin-bottom:4px;}
+  .tl-org{font-size:13.5px;color:var(--ink-soft);margin-bottom:10px;}
+  .tl-tags{display:flex;flex-wrap:wrap;gap:7px;}
+  .tl-tags span{
+    font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--ink-2);
+    background:var(--paper-2);border:1px solid var(--line);padding:4px 9px;border-radius:1px;
+  }
+
+  /* ---------- education ---------- */
+  .edu-list{display:grid;gap:0;border-top:1px solid var(--line);}
+  .edu-row{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);}
+  .edu-period{font-family:'IBM Plex Mono', monospace;font-size:12.5px;color:var(--ink-2);padding-top:3px;}
+  .edu-degree{font-weight:600;font-size:1.02rem;margin-bottom:3px;}
+  .edu-inst{font-size:13.5px;color:var(--ink-soft);}
+
+  /* ---------- certifications accordion ---------- */
+  .cert-accordion{border-top:1px solid var(--line);}
+  .cert-group{border-bottom:1px solid var(--line);}
+  .cert-trigger{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 0;font-family:'Zilla Slab',serif;font-size:1.15rem;font-weight:600;color:var(--ink);
+  }
+  .cert-trigger .count{
+    font-family:'IBM Plex Mono', monospace;font-size:12px;font-weight:400;color:var(--ink-soft);margin-left:12px;
+  }
+  .cert-trigger .chev{
+    font-family:'IBM Plex Mono', monospace;color:var(--brass-deep);font-size:16px;
+    transition:transform .2s ease;flex-shrink:0;
+  }
+  .cert-group.open .chev{transform:rotate(45deg);}
+  .cert-panel{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .cert-panel-inner{padding:0 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;}
+  .cert-entry{
+    display:flex;gap:10px;align-items:baseline;padding:6px 0;
+    border-bottom:1px dotted var(--line);font-size:13.5px;color:var(--ink-soft);
+  }
+  .cert-entry .idx{font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--brass-deep);flex-shrink:0;}
+
+  /* ---------- contact ---------- */
+  .contact-band{background:var(--ink);color:var(--paper);padding:96px 0;}
+  .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;}
+  .contact-band h2{color:var(--white);font-size:clamp(1.9rem,3vw,2.6rem);margin-bottom:18px;}
+  .contact-band p{color:#B9C4D6;font-size:1.05rem;max-width:48ch;margin-bottom:34px;}
+  .contact-band .btn-primary{background:var(--brass);}
+  .contact-band .btn-outline{border-color:#5A6E8C;color:var(--paper);}
+  .contact-band .btn-outline:hover{background:var(--paper);color:var(--ink);}
+  .contact-card{background:rgba(255,255,255,.04);border:1px solid var(--line-dark);padding:26px;}
+  .contact-card .term-row{border-bottom-color:var(--line-dark);}
+  .contact-card .term-label{color:#8FA1BC;}
+  .contact-card .term-value{color:var(--white);}
+
+  /* ---------- footer (official doc style) ---------- */
+  footer{background:var(--paper-2);padding:36px 0;border-top:1px solid var(--line);}
+  .foot-doc{
+    font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--ink-soft);
+    display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;align-items:center;
+  }
+  .foot-doc .foot-brand{color:var(--ink);font-weight:600;}
+
+  @media (max-width: 880px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;}
+    .ledger-strip{grid-template-columns:repeat(2,1fr);}
+    .ledger-item:nth-child(2){border-right:none;}
+    .skill-groups{grid-template-columns:1fr;}
+    .module-row{grid-template-columns:1fr;gap:8px;}
+    .nav-links{display:none;}
+    .cert-panel-inner{grid-template-columns:1fr;}
+    .edu-row{grid-template-columns:1fr;gap:4px;}
+    .wrap{padding:0 20px;}
+    .band{padding:64px 0;}
+    .seal-badge{width:76px;height:76px;top:-14px;right:14px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="17" cy="24" r="12" stroke="#B3822F" stroke-width="2.6" stroke-dasharray="2 4.2"/>
+        <circle cx="31" cy="24" r="12" stroke="#EFEEE7" stroke-width="2.6" stroke-dasharray="2 4.2"/>
+      </svg>
+      <div class="brand-text">
+        <b>EVPEREIRA</b>
+        <span>INTELLIGENCE LTDA</span>
+      </div>
+    </div>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#competencias">Competências</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#formacao">Formação</a>
+      <a href="#certificacoes">Certificações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="status"><span class="dot"></span> SESSÃO ATIVA</div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Consultoria ERP Protheus · Fiscal, Contábil &amp; BI</div>
+      <h1>36 anos transformando <em>rotina fiscal e contábil</em> em dado confiável.</h1>
+      <p class="lede">Emmanoel Pereira coordena TI, Fiscal e Contábil na ZELO Cama Mesa e Banho desde 1990 e presta consultoria em migração e suporte Protheus, banco de dados e Business Intelligence através da EVPEREIRA Intelligence.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/5511972316518" target="_blank" rel="noopener">Falar no WhatsApp →</a>
+        <a class="btn btn-outline" href="mailto:emmanoelevp@gmail.com">emmanoelevp@gmail.com</a>
+      </div>
+      <div class="ledger-strip">
+        <div class="ledger-item"><div class="ledger-num mono">36</div><div class="ledger-label">Anos de atuação</div></div>
+        <div class="ledger-item"><div class="ledger-num mono">06</div><div class="ledger-label">Módulos Protheus</div></div>
+        <div class="ledger-item"><div class="ledger-num mono">40+</div><div class="ledger-label">Cursos &amp; certificações</div></div>
+        <div class="ledger-item"><div class="ledger-num mono">04</div><div class="ledger-label">Formações acadêmicas</div></div>
+      </div>
+    </div>
+
+    <div class="seal-card">
+      <div class="seal-badge"><b>36</b><span>ANOS DE&nbsp;ATUAÇÃO</span></div>
+      <div class="record-title" style="color:var(--ink-soft);border-color:var(--line);">Registro profissional</div>
+      <div class="term-row"><span class="term-label">Cargo atual</span><span class="term-value">Coord. TI, Fiscal e Contábil</span></div>
+      <div class="term-row"><span class="term-label">Empresa</span><span class="term-value">ZELO Cama Mesa e Banho</span></div>
+      <div class="term-row"><span class="term-label">Desde</span><span class="term-value">05/1990</span></div>
+      <div class="term-row"><span class="term-label">ERP</span><span class="term-value">TOTVS Protheus</span></div>
+      <div class="term-row"><span class="term-label">Banco de dados</span><span class="term-value">SQL Server</span></div>
+      <div class="term-row"><span class="term-label">Formação</span><span class="term-value">Ciência da Computação</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" class="band">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">Sobre</div>
+      <h2 style="font-size:clamp(1.7rem,2.6vw,2.3rem);margin-bottom:22px;">Da rotina fiscal ao dado que orienta decisão</h2>
+      <p>Emmanoel começou como <b>Assistente Fiscal</b> em 1996 e hoje coordena TI, Fiscal e Contábil na ZELO Cama Mesa e Banho — trinta e seis anos dentro da mesma operação, acompanhando cada mudança de legislação, cada migração de sistema e cada nova exigência do Fisco brasileiro.</p>
+      <p>Formado em <b>Ciência da Computação</b> e com dois MBAs — em <b>Gestão de Projetos e Processos</b> e em <b>Análise de Processos de Negócio</b> — ele une o domínio prático do Protheus e da legislação fiscal à leitura técnica de banco de dados e à construção de dashboards que tiram o fiscal e o contábil da planilha isolada.</p>
+      <p>Através da <b>EVPEREIRA Intelligence</b>, presta consultoria em migração, parametrização e suporte Protheus para empresas que precisam de alguém que já viu — e resolveu — praticamente toda mudança de regra fiscal das últimas três décadas.</p>
+    </div>
+    <div class="record-card">
+      <div class="record-title">Assinatura técnica</div>
+      <div class="record-row"><span>ERP</span><span>TOTVS Protheus</span></div>
+      <div class="record-row"><span>Banco de dados</span><span>SQL Server</span></div>
+      <div class="record-row"><span>BI</span><span>Power BI · QlikView</span></div>
+      <div class="record-row"><span>Planilhas</span><span>Excel Avançado</span></div>
+      <div class="record-row"><span>Processos</span><span>Mapeamento · Automação</span></div>
+      <div class="record-row"><span>Conformidade</span><span>LGPD · SPED · NF-e</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="modulos" class="band band-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Módulos Protheus</div>
+      <h2>Migração e suporte, módulo a módulo</h2>
+      <p>Cada código abaixo é o módulo real do TOTVS Protheus em que Emmanoel atua — da parametrização inicial ao suporte do dia a dia.</p>
+    </div>
+    <div class="module-list">
+      <div class="module-row">
+        <span class="module-code">SIGAFIS</span>
+        <span class="module-name">Fiscal</span>
+        <span class="module-desc">SPED Fiscal e Contribuições, NF-e, EFD, Bloco K, Substituição Tributária, obrigações acessórias.</span>
+      </div>
+      <div class="module-row">
+        <span class="module-code">SIGACTB</span>
+        <span class="module-name">Contábil</span>
+        <span class="module-desc">Escrituração contábil, ECF, SPED Contábil, apuração de resultado e fechamento.</span>
+      </div>
+      <div class="module-row">
+        <span class="module-code">SIGAEST</span>
+        <span class="module-name">Estoque &amp; Custos</span>
+        <span class="module-desc">Controle de estoque, apuração de custos e integração com fiscal e produção.</span>
+      </div>
+      <div class="module-row">
+        <span class="module-code">SIGAFIN</span>
+        <span class="module-name">Financeiro</span>
+        <span class="module-desc">Contas a pagar e receber, fluxo de caixa e conciliação bancária.</span>
+      </div>
+      <div class="module-row">
+        <span class="module-code">SIGAGPE</span>
+        <span class="module-name">RH Básico</span>
+        <span class="module-desc">Gestão de pessoal, folha e integração com obrigações trabalhistas.</span>
+      </div>
+      <div class="module-row">
+        <span class="module-code">SIGAATF</span>
+        <span class="module-name">Ativo Imobilizado</span>
+        <span class="module-desc">Cadastro, depreciação e controle patrimonial dos ativos da empresa.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competencias" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Competências técnicas</div>
+      <h2>Da consulta SQL ao dashboard pronto para decisão</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-card">
+        <h3>Dados &amp; BI</h3>
+        <ul>
+          <li>SQL Server — consultas e administração de banco</li>
+          <li>Power BI — fundamentos, DAX e design de dashboards</li>
+          <li>QlikView</li>
+          <li>Excel Avançado</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>ERP &amp; Processos</h3>
+        <ul>
+          <li>Migração de versão e ambiente Protheus</li>
+          <li>Mapeamento de processos</li>
+          <li>Automação de processos</li>
+          <li>Configurador e atualizações (APSU)</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Fiscal &amp; Compliance</h3>
+        <ul>
+          <li>Adequação à LGPD</li>
+          <li>SPED (Fiscal, Contábil, Contribuições, ECF)</li>
+          <li>Substituição tributária e legislação de ICMS/IPI</li>
+          <li>Reforma Tributária — IBS/CBS</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trajetoria" class="band band-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Trajetória</div>
+      <h2>Trinta e seis anos na mesma operação, em constante atualização</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-period mono">MAI/1990 — ATUAL · 36 ANOS E 4 MESES</div>
+        <h3>Coordenador de TI, Fiscal e Contábil</h3>
+        <div class="tl-org">ZELO Cama Mesa e Banho · São Paulo, SP</div>
+        <div class="tl-tags">
+          <span>LGPD</span><span>BI</span><span>SQL Server</span><span>Protheus (APSDU, Configurador)</span>
+          <span>Substituição Tributária</span><span>SPED</span><span>NF-e</span><span>Automação de processos</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period mono">JUN/1996 — SET/2010 · 14 ANOS E 4 MESES</div>
+        <h3>Assistente Fiscal</h3>
+        <div class="tl-org">ZELO Cama Mesa e Banho · São Paulo e região</div>
+        <div class="tl-tags">
+          <span>Rotina fiscal</span><span>Legislação de ICMS/IPI</span><span>Escrituração fiscal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formacao" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Formação acadêmica</div>
+      <h2>Base técnica em computação, atualizada em gestão</h2>
+    </div>
+    <div class="edu-list">
+      <div class="edu-row">
+        <div class="edu-period mono">2019–2021</div>
+        <div><div class="edu-degree">MBA — Excelência em Gestão de Projetos e Processos Organizacionais</div><div class="edu-inst">Centro Paula Souza</div></div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-period mono">2017–2018</div>
+        <div><div class="edu-degree">MBA — Análise de Processos de Negócio</div><div class="edu-inst">Instituto de Gestão e Tecnologia da Informação (IGTI)</div></div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-period mono">2010–2011</div>
+        <div><div class="edu-degree">Pós-graduação (Lato Sensu) — Desenvolvimento de Aplicações Corporativas em Java</div><div class="edu-inst">Universidade Cidade de São Paulo (Unicid)</div></div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-period mono">2006–2009</div>
+        <div><div class="edu-degree">Bacharelado em Ciência da Computação</div><div class="edu-inst">Universidade Cidade de São Paulo (Unicid)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certificacoes" class="band band-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Cursos &amp; certificações</div>
+      <h2>Um livro de registro de mais de trinta anos de atualização</h2>
+      <p>Organizado por área. Clique para abrir cada grupo.</p>
+    </div>
+    <div class="cert-accordion" id="certAccordion">
+
+      <div class="cert-group open">
+        <button class="cert-trigger">Fiscal &amp; Tributário <span class="count mono">(19)</span><span class="chev">+</span></button>
+        <div class="cert-panel">
+          <div class="cert-panel-inner">
+            <div class="cert-entry"><span class="idx mono">01</span>Capacitação Profissional — ICMS/IPI</div>
+            <div class="cert-entry"><span class="idx mono">02</span>ICMS/IPI — Sistema Integrado</div>
+            <div class="cert-entry"><span class="idx mono">03</span>Atualização em Legislação Fiscal</div>
+            <div class="cert-entry"><span class="idx mono">04</span>Escrituração Fiscal por Processamento de Dados</div>
+            <div class="cert-entry"><span class="idx mono">05</span>NF-e / EFD</div>
+            <div class="cert-entry"><span class="idx mono">06</span>Bloco K</div>
+            <div class="cert-entry"><span class="idx mono">07</span>SPED — ECF e LALUR</div>
+            <div class="cert-entry"><span class="idx mono">08</span>Créditos Fiscais — ICMS-SP, IPI, PIS, COFINS</div>
+            <div class="cert-entry"><span class="idx mono">09</span>Recuperação de Crédito — ICMS-SP/ST</div>
+            <div class="cert-entry"><span class="idx mono">10</span>Desoneração da Folha</div>
+            <div class="cert-entry"><span class="idx mono">11</span>EFD Contribuições</div>
+            <div class="cert-entry"><span class="idx mono">12</span>SPED — ECF, ICMS, IPI</div>
+            <div class="cert-entry"><span class="idx mono">13</span>Substituição Tributária — Aspectos Gerais</div>
+            <div class="cert-entry"><span class="idx mono">14</span>ICMS-SP — Substituição Tributária</div>
+            <div class="cert-entry"><span class="idx mono">15</span>Legislação Aduaneira na Importação</div>
+            <div class="cert-entry"><span class="idx mono">16</span>CIAP</div>
+            <div class="cert-entry"><span class="idx mono">17</span>Sintegra</div>
+            <div class="cert-entry"><span class="idx mono">18</span>Regimes Tributários na Prática</div>
+            <div class="cert-entry"><span class="idx mono">19</span>Reforma Tributária — Aplicação Prática do IBS/CBS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-group">
+        <button class="cert-trigger">Business Intelligence <span class="count mono">(5)</span><span class="chev">+</span></button>
+        <div class="cert-panel">
+          <div class="cert-panel-inner">
+            <div class="cert-entry"><span class="idx mono">01</span>Power BI — Fundamentos</div>
+            <div class="cert-entry"><span class="idx mono">02</span>Power BI — Fundamentos de DAX</div>
+            <div class="cert-entry"><span class="idx mono">03</span>Programa de Aceleração Power BI</div>
+            <div class="cert-entry"><span class="idx mono">04</span>Power BI — Design de Dashboards</div>
+            <div class="cert-entry"><span class="idx mono">05</span>Power BI — Aceleração e Carreira</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-group">
+        <button class="cert-trigger">Banco de Dados <span class="count mono">(3)</span><span class="chev">+</span></button>
+        <div class="cert-panel">
+          <div class="cert-panel-inner">
+            <div class="cert-entry"><span class="idx mono">01</span>Fundamentos de SQL</div>
+            <div class="cert-entry"><span class="idx mono">02</span>SQL Avançado</div>
+            <div class="cert-entry"><span class="idx mono">03</span>Administração de Bancos de Dados</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-group">
+        <button class="cert-trigger">ERP TOTVS <span class="count mono">(3)</span><span class="chev">+</span></button>
+        <div class="cert-panel">
+          <div class="cert-panel-inner">
+            <div class="cert-entry"><span class="idx mono">01</span>TOTVS — Módulo Livros Fiscais</div>
+            <div class="cert-entry"><span class="idx mono">02</span>TOTVS — SPED</div>
+            <div class="cert-entry"><span class="idx mono">03</span>TOTVS — Livros Fiscais</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-group">
+        <button class="cert-trigger">TI &amp; Infraestrutura <span class="count mono">(6)</span><span class="chev">+</span></button>
+        <div class="cert-panel">
+          <div class="cert-panel-inner">
+            <div class="cert-entry"><span class="idx mono">01</span>Orientação a Objetos</div>
+            <div class="cert-entry"><span class="idx mono">02</span>Java para Web</div>
+            <div class="cert-entry"><span class="idx mono">03</span>Acesso a Banco de Dados (Swing)</div>
+            <div class="cert-entry"><span class="idx mono">04</span>Hardware</div>
+            <div class="cert-entry"><span class="idx mono">05</span>Cabeamento Estruturado</div>
+            <div class="cert-entry"><span class="idx mono">06</span>Redes Ópticas — GPON e FTTX</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-group">
+        <button class="cert-trigger">Carreira &amp; Soft Skills <span class="count mono">(6)</span><span class="chev">+</span></button>
+        <div class="cert-panel">
+          <div class="cert-panel-inner">
+            <div class="cert-entry"><span class="idx mono">01</span>Gestão e Liderança</div>
+            <div class="cert-entry"><span class="idx mono">02</span>Inteligência Emocional</div>
+            <div class="cert-entry"><span class="idx mono">03</span>Oratória</div>
+            <div class="cert-entry"><span class="idx mono">04</span>LinkedIn Magnético</div>
+            <div class="cert-entry"><span class="idx mono">05</span>Tributação e-commerce</div>
+            <div class="cert-entry"><span class="idx mono">06</span>Inglês — CNA</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact-band">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow" style="color:#D9B871;">Contato</div>
+      <h2>Precisa de suporte, migração ou parametrização Protheus?</h2>
+      <p>Fale diretamente com Emmanoel. Resposta rápida por WhatsApp para consultorias em Fiscal, Contábil, Estoque/Custos, Financeiro, RH e Ativo Imobilizado.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/5511972316518" target="_blank" rel="noopener">Falar no WhatsApp →</a>
+        <a class="btn btn-outline" href="mailto:emmanoelevp@gmail.com">Enviar e-mail</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/emmanoelevp/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="record-title">EVPEREIRA Intelligence Ltda</div>
+      <div class="term-row"><span class="term-label">CNPJ</span><span class="term-value">65.118.392/0001-33</span></div>
+      <div class="term-row"><span class="term-label">Insc. Municipal</span><span class="term-value">0.179.670-4</span></div>
+      <div class="term-row"><span class="term-label">Município</span><span class="term-value">São Paulo — SP</span></div>
+      <div class="term-row"><span class="term-label">WhatsApp</span><span class="term-value">(11) 97231-6518</span></div>
+      <div class="term-row"><span class="term-label">E-mail</span><span class="term-value">emmanoelevp@gmail.com</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-doc">
+    <span class="foot-brand">EVPEREIRA INTELLIGENCE LTDA</span>
+    <span>CNPJ 65.118.392/0001-33</span>
+    <span>Av. Ragueb Chohfi, 880, Apt 133 Torre 3 — Jardim Três Marias, São Paulo/SP — CEP 08375-000</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.cert-trigger').forEach(function(btn){
+    var group = btn.parentElement;
+    var panel = group.querySelector('.cert-panel');
+    function setState(open){
+      if(open){
+        group.classList.add('open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      } else {
+        group.classList.remove('open');
+        panel.style.maxHeight = 0;
+      }
+    }
+    setState(group.classList.contains('open'));
+    btn.addEventListener('click', function(){
+      setState(!group.classList.contains('open'));
+    });
+    window.addEventListener('resize', function(){
+      if(group.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+    });
+  });
+</script>
+</body>
+</html>
